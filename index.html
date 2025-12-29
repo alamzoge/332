@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ffeaf2;
+            --pink-dark: #ffb6c1;
+            --text-color: #5a5a5a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-light);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-color);
+        }
+
+        /* زهور في الأركان */
+        .flower {
+            position: fixed;
+            width: 150px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .top-left { top: 0; left: 0; }
+        .bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid white;
+            position: relative;
+            z-index: 5;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d81b60;
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            color: #e91e63;
+            font-size: 40px;
+            animation: beat .3s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        .message {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .lang-btn {
+            background: #ffb6c1;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .lang-btn:hover { background: #ff8da1; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .flower { width: 80px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://www.transparentpng.com/download/floral/floral-free-download-transparent-3.png" class="flower top-left">
+    <img src="https://www.transparentpng.com/download/floral/floral-free-download-transparent-3.png" class="flower bottom-right">
+
+    <div class="container">
+        <div class="heart">❤</div>
+        <h1 id="title">My Dearest Love</h1>
+        
+        <div id="text-content" class="message">
+            I am writing this because words sometimes fail me when I look into your eyes. I am deeply sorry for any sadness I caused you. You are my world, my peace, and my future. My biggest dream is to see you walking towards me as my wife, and one day, being the most beautiful mother to our children. I love you more than words can say.
+        </div>
+
+        <button class="lang-btn" onclick="toggleLanguage()">Switch to Russian / Переключить на русский</button>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        
+        const content = {
+            en: {
+                title: "My Dearest Love",
+                text: "I am writing this because words sometimes fail me when I look into your eyes. I am deeply sorry for any sadness I caused you. You are my world, my peace, and my future. My biggest dream is to see you walking towards me as my wife, and one day, being the most beautiful mother to our children. I love you more than words can say."
+            },
+            ru: {
+                title: "Моя дорогая любовь",
+                text: "Я пишу это, потому что слова иногда подводят меня, когда я смотрю в твои глаза. Мне очень жаль за ту грусть, которую я тебе причинил. Ты — мой мир, мой покой и моё будущее. Моя самая большая мечта — увидеть тебя своей женой и однажды — самой прекрасной матерью наших детей. Я люблю тебя больше, чем можно выразить словами."
+            }
+        };
+
+        function toggleLanguage() {
+            const textEl = document.getElementById('text-content');
+            const titleEl = document.getElementById('title');
+            
+            if (currentLang === 'en') {
+                titleEl.textContent = content.ru.title;
+                textEl.textContent = content.ru.text;
+                currentLang = 'ru';
+            } else {
+                titleEl.textContent = content.en.title;
+                textEl.textContent = content.en.text;
+                currentLang = 'en';
+            }
+        }
+    </script>
+</body>
+</html>
